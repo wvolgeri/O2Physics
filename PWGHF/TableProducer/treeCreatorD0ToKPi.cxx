@@ -142,7 +142,8 @@ DECLARE_SOA_TABLE(HfCandD0Lites, "AOD", "HFCANDD0LITE",
                   full::FlagMc,
                   full::FlagMcDecayChanRec,
                   full::OriginMcRec,
-                  hf_cand_mc_flag::PdgBhadMotherPart)
+                  hf_cand_mc_flag::PdgBhadMotherPart,
+                  full::McParticleId);
 
 DECLARE_SOA_TABLE(HfCandD0Fulls, "AOD", "HFCANDD0FULL",
                   collision::PosX,
@@ -207,7 +208,8 @@ DECLARE_SOA_TABLE(HfCandD0Fulls, "AOD", "HFCANDD0FULL",
                   full::FlagMc,
                   full::FlagMcDecayChanRec,
                   full::OriginMcRec,
-                  hf_cand_mc_flag::PdgBhadMotherPart);
+                  hf_cand_mc_flag::PdgBhadMotherPart,
+                  full::McParticleId);
 
 DECLARE_SOA_TABLE(HfCandD0FullEvs, "AOD", "HFCANDD0FULLEV",
                   collision::NumContrib,
@@ -224,7 +226,8 @@ DECLARE_SOA_TABLE(HfCandD0FullPs, "AOD", "HFCANDD0FULLP",
                   full::Y,
                   full::FlagMc,
                   full::FlagMcDecayChanGen,
-                  full::OriginMcGen);
+                  full::OriginMcGen,
+                  full::McParticleId);
 
 DECLARE_SOA_TABLE(HfCandD0Mls, "AOD", "HFCANDD0ML",
                   ml::BdtOutputBkg,
@@ -579,7 +582,8 @@ struct HfTreeCreatorD0ToKPi {
           RecoDecay::y(particle.pVector(), o2::constants::physics::MassD0),
           particle.flagMcMatchGen(),
           particle.flagMcDecayChanGen(),
-          particle.originMcGen());
+          particle.originMcGen(),
+          particle.particle.globalIndex())
       }
     }
   }

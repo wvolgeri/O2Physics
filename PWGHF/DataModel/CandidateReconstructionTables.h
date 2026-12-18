@@ -382,6 +382,7 @@ DECLARE_SOA_COLUMN(IdxBhadMotherPart, idxBhadMotherPart, int); //! index of the 
 // Kink topology and material interaction MC flags
 DECLARE_SOA_COLUMN(NTracksDecayed, nTracksDecayed, int8_t);                       //! number of tracks matched with kinked decay topology
 DECLARE_SOA_COLUMN(NInteractionsWithMaterial, nInteractionsWithMaterial, int8_t); //! number of tracks matched after interaction with material
+DECLARE_SOA_INDEX_COLUMN(McParticle, mcParticle);
 } // namespace hf_cand_mc_flag
 
 // general columns
@@ -474,7 +475,8 @@ DECLARE_SOA_TABLE(HfCand2ProngMcRec, "AOD", "HFCAND2PMCREC", //!
                   hf_cand_mc_flag::PtBhadMotherPart,
                   hf_cand_mc_flag::PdgBhadMotherPart,
                   hf_cand_mc_flag::NTracksDecayed,
-                  hf_cand_mc_flag::NInteractionsWithMaterial);
+                  hf_cand_mc_flag::NInteractionsWithMaterial,
+                  hf_cand_mc_flag::McParticleId);
 
 // table with results of generator level MC matching
 DECLARE_SOA_TABLE(HfCand2ProngMcGen, "AOD", "HFCAND2PMCGEN", //!

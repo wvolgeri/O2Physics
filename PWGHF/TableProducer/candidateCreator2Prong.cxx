@@ -957,11 +957,13 @@ struct HfCandidateCreator2ProngExpressions {
             RecoDecay::getDaughters(mcParticles.rawIteratorAt(indexRec), &arrResoDaughIndex, std::array{0}, ResoDepth);
             std::array<int, NDaughtersResonant> arrPdgDaughters = {};
             if (arrResoDaughIndex.size() == NDaughtersResonant) {
+              LOG(info) << "channel main " << flagChannelMain <<" Resonant daughters size: " << arrResoDaughIndex.size();
               for (auto iProng = 0u; iProng < arrResoDaughIndex.size(); ++iProng) {
                 auto daughI = mcParticles.rawIteratorAt(arrResoDaughIndex[iProng]);
                 arrPdgDaughters[iProng] = daughI.pdgCode();
               }
               flagChannelResonant = getDecayChannelResonant(Pdg::kD0, arrPdgDaughters);
+              LOG(info) << "flag channel resonant: " << flagChannelResonant << " with daughters arrPdgDaughters" << arrPdgDaughters[0] << arrPdgDaughters[1] ;
             }
             break;
           }

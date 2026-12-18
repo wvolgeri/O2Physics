@@ -38,9 +38,9 @@ OPTIONS_GLOBAL=(
   --aod-memory-rate-limit 2000000000
   --shm-segment-size 16000000000
   --resources-monitoring 2
-  --aod-parent-base-path-replacement "old-path-to-parent;new-path-to-parent"
+  --aod-parent-base-path-replacement "/home/vkucera/hfo2-tutorial_5/;/data/alice/wvolgering/master/soft/alice/tutorial_D-reconstruction/"
   --aod-parent-access-level 1
-  --aod-file "@input_task.txt"
+  --aod-file "@/data/alice/wvolgering/master/soft/alice/O2Physics/Tutorials/PWGHF/input_task.txt"
   --min-failure-level error
 )
 

@@ -1,7 +1,7 @@
 {
     "internal-dpl-clock": "",
     "internal-dpl-aod-reader": {
-        "aod-file-private": "@input_task.txt",
+        "aod-file-private": "@/data/alice/wvolgering/master/soft/alice/O2Physics/Tutorials/PWGHF/input_task.txt",
         "aod-max-io-rate": "0",
         "time-limit": "0",
         "orbit-offset-enumeration": "0",
@@ -651,6 +651,7 @@
         "ptPidTpcMax": "10",
         "nSigmaTpcMax": "3",
         "cpaMin": "0.98",
+        "dLenMin": "0.02",
         "massWindow": "0.4"
     },
     "hf-task-mini-d0": {

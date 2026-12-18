@@ -264,7 +264,9 @@ inline int8_t getDecayChannelResonant(const int pdgMother, std::array<int, N> co
   switch (pdgMother) {
     case o2::constants::physics::Pdg::kD0:
       for (const auto& [channelResonant, arrPdgDaughtersResonant] : hf_cand_2prong::daughtersD0Resonant) {
+        LOG(info) << "Resonant decay channel: " << channelResonant << " Has daughters: " << arrPdgDaughtersResonant[0] << arrPdgDaughtersResonant[1];
         if (areSamePdgArrays(arrPdgDaughters, arrPdgDaughtersResonant)) {
+          LOG(info) << "Matched resonant decay channel: " << channelResonant;
           return channelResonant;
         }
       }

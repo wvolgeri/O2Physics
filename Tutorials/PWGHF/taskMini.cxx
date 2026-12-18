@@ -147,6 +147,7 @@ struct HfTaskMiniCandidateSelectorD0 {
   // topological cuts
   Configurable<float> cpaMin{"cpaMin", 0.98f, "Min. cosine of pointing angle"};
   Configurable<float> massWindow{"massWindow", 0.4f, "Half-width of the invariant-mass window [Gev/c^2]"};
+  Configurable<float> dLenMin{"dLenMin", 0.01f, "Stop iterations if decay length < this"};
 
   TrackSelectorPi selectorPion{};
   TrackSelectorKa selectorKaon{};
@@ -160,6 +161,7 @@ struct HfTaskMiniCandidateSelectorD0 {
     selectorPion.setRangePtTpc(ptPidTpcMin, ptPidTpcMax);
     selectorPion.setRangeNSigmaTpc(-nSigmaTpcMax, nSigmaTpcMax);
     selectorKaon = selectorPion;
+    
   }
 
   /// Conjugate-independent topological cuts
@@ -174,6 +176,10 @@ struct HfTaskMiniCandidateSelectorD0 {
     }
     // cosine of pointing angle
     if (candidate.cpa() < cpaMin) {
+      return false;
+    }
+    // decay length
+    if (candidate.decayLength() < dLenMin){
       return false;
     }
     return true;
@@ -283,7 +289,8 @@ struct HfTaskMiniD0 {
   Configurable<int> selectionFlagD0{"selectionFlagD0", 1, "Selection flag for D0"};
   Configurable<int> selectionFlagD0bar{"selectionFlagD0bar", 1, "Selection flag for D0 bar"};
 
-  Partition<soa::Join<aod::HfTCand2Prong, aod::HfTSelD0>> selectedD0Candidates = aod::hf_selcandidate_d0::isSelD0 >= selectionFlagD0 || aod::hf_selcandidate_d0::isSelD0bar >= selectionFlagD0bar;
+  //Partition<soa::Join<aod::HfTCand2Prong, aod::HfTSelD0>> selectedD0Candidates = aod::hf_selcandidate_d0::isSelD0 >= selectionFlagD0 || aod::hf_selcandidate_d0::isSelD0bar >= selectionFlagD0bar;
+  Filter  filterD0Candidates = aod::hf_selcandidate_d0::isSelD0 >= selectionFlagD0 || aod::hf_selcandidate_d0::isSelD0bar >= selectionFlagD0bar;
 
   HistogramRegistry registry{"registry"};
 
@@ -291,15 +298,29 @@ struct HfTaskMiniD0 {
   {
     const TString strTitle = "D^{0} candidates";
     const TString strPt = "#it{p}_{T} (GeV/#it{c})";
+    const TString strCount = "Counts";
     const TString strEntries = "entries";
+    const AxisSpec axisPt{100, 0, +10, "#pt"};
+  
     registry.add("hPtCand", strTitle + ";" + strPt + ";" + strEntries, {HistType::kTH1F, {{100, 0., 10.}}});
     registry.add("hMass", strTitle + ";" + "inv. mass (#pi K) (GeV/#it{c}^{2})" + ";" + strEntries, {HistType::kTH1F, {{500, 0., 5.}}});
     registry.add("hCpaVsPtCand", strTitle + ";" + "cosine of pointing angle" + ";" + strPt + ";" + strEntries, {HistType::kTH2F, {{110, -1.1, 1.1}, {100, 0., 10.}}});
+    registry.add("hdLenVsPtCand", strTitle + ";" + "decay length" + ";" + strPt + ";" + strEntries, {HistType::kTH2F, {{150, 0, 1.1}, {axisPt}}});
+    registry.add("hdLenXYVsPtCand", strTitle + ";" + "decay length XY" + ";" + strPt + ";" + strEntries, {HistType::kTH2F, {{150, 0, 1.1}, {axisPt}}});
+    registry.add("hNTracks", strTitle + ";" + "number of tracks" + ";" + strCount + ";" + strEntries, {HistType::kTH1F, {{100, 0, 150}}});
+    registry.add("hNSelD0", strTitle + ";" + "number of selected D0 candidates per collision" + ";" + strCount + ";" + strEntries, {HistType::kTH1F, {{10, 0, 10}}});
+    registry.add("hNCol", strTitle + ";" + "collision counter" + ";" + strCount + ";" + strEntries, {HistType::kTH1F, {{1, 0, 1}}});
   }
 
-  void process(soa::Join<aod::HfTCand2Prong, aod::HfTSelD0> const& /*candidates*/)
+  //void process(soa::Join<aod::HfTCand2Prong, aod::HfTSelD0> const& /*candidates*/)
+  void process(aod::Collision const& collisions, aod::Tracks const& tracks, soa::Filtered<soa::Join<aod::HfTCand2Prong, aod::HfTSelD0>> const& candidates) //first two tables are used to make track, selD0 and collision histos
   {
-    for (const auto& candidate : selectedD0Candidates) {
+    registry.fill(HIST("hNTracks"), tracks.size());
+    registry.fill(HIST("hNSelD0"), candidates.size());
+    registry.fill(HIST("hNCol"), 0.5);
+    
+    //for (const auto& candidate : selectedD0Candidates) { //loop over selected candidates via partion
+    for (const auto& candidate : candidates){ //loop over candidates filtered via filterD0candidates
       if (candidate.isSelD0() >= selectionFlagD0) {
         registry.fill(HIST("hMass"), HfHelper::invMassD0ToPiK(candidate));
       }
@@ -308,6 +329,8 @@ struct HfTaskMiniD0 {
       }
       registry.fill(HIST("hPtCand"), candidate.pt());
       registry.fill(HIST("hCpaVsPtCand"), candidate.cpa(), candidate.pt());
+      registry.fill(HIST("hdLenVsPtCand"), candidate.decayLength(), candidate.pt());
+      registry.fill(HIST("hdLenXYVsPtCand"), candidate.decayLengthXY(), candidate.pt());
     }
   }
 };
