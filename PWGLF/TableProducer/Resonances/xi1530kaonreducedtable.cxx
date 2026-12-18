@@ -88,7 +88,7 @@ struct xi1530kaonreducedtable {
   // CCDB is used only to store the nominal magnetic field in the reduced event
   // row. This keeps the downstream CPR QA self-contained without storing the
   // run number or timestamp.
-  Service<o2::ccdb::BasicCCDBManager> ccdb;
+  Service<o2::ccdb::BasicCCDBManager> ccdb{};
   Configurable<std::string> ccdbURL{"ccdbURL", "http://alice-ccdb.cern.ch", "CCDB URL for the magnetic field"};
 
   // ---------------------------------------------------------------------------
@@ -512,8 +512,7 @@ struct xi1530kaonreducedtable {
   {
     auto* grpo = ccdb->getForTimeStamp<o2::parameters::GRPMagField>("/GLO/Config/GRPMagField", timestamp);
     if (grpo == nullptr) {
-      LOGF(fatal, "GRPMagField object not found in CCDB for timestamp %llu",
-           static_cast<unsigned long long>(timestamp));
+      LOGF(fatal, "GRPMagField object not found in CCDB for timestamp %llu", timestamp);
       return 0.f;
     }
     return 0.1f * grpo->getNominalL3Field(); // kG -> T

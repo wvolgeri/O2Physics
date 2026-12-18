@@ -20,6 +20,7 @@
 
 #include <Rtypes.h>
 
+#include <array>
 #include <cmath>
 #include <cstdint>
 #include <functional>
@@ -68,7 +69,7 @@ class TrackSelection
     ppPass3
   };
 
-  static const std::string mCutNames[static_cast<int>(TrackCuts::kNCuts)];
+  static const std::array<std::string, static_cast<int>(TrackCuts::kNCuts)> mCutNames;
 
   // True for Run 2 track types. Hoisted out of the per-cut IsSelected() so that
   // the trackType() column is dereferenced once per track instead of once per cut.
@@ -275,9 +276,9 @@ class TrackSelection
   float mMaxChi2PerClusterITS{1e10f};                 // max its fit chi2 per ITS cluster
   float mMinNCrossedRowsOverFindableClustersTPC{0.f}; // min ratio crossed rows / findable clusters
 
-  float mMaxDcaXY{1e10f};                       // max dca in xy plane
-  float mMaxDcaZ{1e10f};                        // max dca in z direction
-  std::function<float(float)> mMaxDcaXYPtDep{}; // max dca in xy plane as function of pT
+  float mMaxDcaXY{1e10f};                     // max dca in xy plane
+  float mMaxDcaZ{1e10f};                      // max dca in z direction
+  std::function<float(float)> mMaxDcaXYPtDep; // max dca in xy plane as function of pT
 
   float mMaxTPCFractionSharedCls{1e10f}; // max fraction of shared TPC clusters
 
@@ -286,7 +287,7 @@ class TrackSelection
   bool mRequireGoldenChi2{false}; // require golden chi2 cut (Run 2 only)
 
   // vector of ITS requirements (minNRequiredHits, bitmask of requiredLayers)
-  std::vector<std::pair<int8_t, uint8_t>> mRequiredITSHits{};
+  std::vector<std::pair<int8_t, uint8_t>> mRequiredITSHits;
 
   ClassDefNV(TrackSelection, 2);
 };
